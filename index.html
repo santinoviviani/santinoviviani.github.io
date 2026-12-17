@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santino Viviani · Física y análisis de datos</title>
+<meta name="description" content="Estudiante avanzado de Física (UBA) y técnico electromecánico. Análisis de datos, machine learning y simulación con Python.">
+<style>
+:root{--ink:#1d2430;--muted:#5b6575;--line:#e3e6eb;--bg:#fafaf8;--card:#fff;--acc:#1f5fbf}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+h1{font-size:2.4rem;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+.sub{font-size:1.15rem;color:var(--muted);margin:0 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:8px;font-size:.95rem;color:var(--ink)}
+.btn.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 20px}
+.feat{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.feat img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+h3{margin:0 0 6px;font-size:1.3rem}
+.meta{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:1.3rem}.stat span{font-size:.85rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.tags li{font-size:.8rem;background:#eef2f8;color:#2a3a55;padding:3px 9px;border-radius:99px}
+.gifs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+.gifs img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.card .in{padding:16px}
+.card p{margin:6px 0 0;font-size:.95rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols h3{font-size:1rem}.cols p,.cols li{font-size:.95rem;margin:0}
+.cols ul{padding-left:18px;margin:0}
+footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem}
+@media (max-width:720px){.feat,.grid,.cols{grid-template-columns:1fr}h1{font-size:1.9rem}.gifs{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Santino Viviani</h1>
+  <p class="sub">Estudiante avanzado de Física en la UBA y técnico electromecánico. Analizo datos, armo modelos y simulaciones en Python, y mido cosas en el laboratorio.</p>
+  <div class="links">
+    <a class="btn main" href="mailto:santinoviviani17@gmail.com">santinoviviani17@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/santino-viviani-33233a379/">LinkedIn</a>
+    <a class="btn" href="https://github.com/santinoviviani">GitHub</a>
+    <span class="btn">Buenos Aires, Argentina</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h2>Proyecto destacado</h2>
+  <div class="feat">
+    <img src="https://github.com/santinoviviani/f1-las-vegas-2026-prediction/raw/main/figures/prediction_vs_race_es.png" alt="Llegada predicha contra el resultado real del GP de Las Vegas 2026">
+    <div>
+      <h3><a href="https://github.com/santinoviviani/f1-las-vegas-2026-prediction">Predicción del GP de Las Vegas 2026 de Fórmula 1</a></h3>
+      <p class="meta">Laboratorio de Datos, UBA · 2026 · equipo de tres</p>
+      <p>Modelos para predecir la grilla, la primera vuelta, el safety car y la llegada, con datos de 2021 a 2026 de las APIs de Jolpica y OpenF1. Después de la carrera comparamos cada predicción con lo que pasó.</p>
+      <div class="stats">
+        <div class="stat"><b>2,7</b><span>puestos de error medio en la clasificación</span></div>
+        <div class="stat"><b>Pole ✓</b><span>acertó al más rápido</span></div>
+        <div class="stat"><b>4,2 vs 5,0</b><span>error en la llegada contra usar la grilla real</span></div>
+        <div class="stat"><b>15 de 22</b><span>pilotos dentro del rango del 80 %</span></div>
+      </div>
+      <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li><li>bootstrap</li><li>validación temporal</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Simulación</h2>
+  <h3><a href="https://github.com/santinoviviani/fluid-dynamics-simulations">Dinámica de fluidos y redes neuronales informadas por la física</a></h3>
+  <p class="meta">Estructura de la Materia 1, UBA · 2026</p>
+  <p>Trayectorias con Runge-Kutta, una red neuronal informada por la física (PINN) en PyTorch y métodos espectrales para las ecuaciones de Burgers y Korteweg-de Vries. Los resultados se comprueban con tests automáticos contra soluciones exactas.</p>
+  <div class="gifs">
+    <img src="https://github.com/santinoviviani/fluid-dynamics-simulations/raw/main/figures/lineas_de_corriente_ii.gif" alt="Líneas de corriente animadas">
+    <img src="https://github.com/santinoviviani/fluid-dynamics-simulations/raw/main/figures/burgers_no_viscoso.gif" alt="Ecuación de Burgers no viscosa">
+    <img src="https://github.com/santinoviviani/fluid-dynamics-simulations/raw/main/figures/kdv_dos_solitones.gif" alt="Choque de dos solitones de KdV">
+  </div>
+  <ul class="tags"><li>NumPy</li><li>SciPy</li><li>PyTorch</li><li>pytest</li><li>métodos espectrales</li></ul>
+</section>
+
+<section>
+  <h2>Laboratorio</h2>
+  <div class="grid">
+    <div class="card"><img src="https://github.com/santinoviviani/conductance-quantization/raw/main/figures/traces_in_g0.png" alt="Trazas de conductancia en unidades de G0"><div class="in">
+      <h3><a href="https://github.com/santinoviviani/conductance-quantization">Cuantización de la conductancia</a></h3>
+      <p class="meta">2025</p>
+      <p>Montaje con amplificador de transimpedancia y osciloscopio que muestra escalones en múltiplos de 2e²/h en nanocontactos de cobre, más una simulación Monte Carlo de la ruptura.</p></div></div>
+    <div class="card"><img src="https://github.com/santinoviviani/eddy-current-metal-detector/raw/main/figures/change_by_sample.png" alt="Corrimiento de frecuencia por metal"><div class="in">
+      <h3><a href="https://github.com/santinoviviani/eddy-current-metal-detector">Detector de metales</a></h3>
+      <p class="meta">2025</p>
+      <p>Oscilador Colpitts armado y medido con cinco metales. El corrimiento de frecuencia se explica con un modelo de corrientes de Foucault.</p></div></div>
+    <div class="card"><img src="https://github.com/santinoviviani/leidenfrost-liquid-nitrogen/raw/main/figures/measured_boiling_curves.png" alt="Curvas de ebullición medidas"><div class="in">
+      <h3><a href="https://github.com/santinoviviani/leidenfrost-liquid-nitrogen">Efecto Leidenfrost</a></h3>
+      <p class="meta">2024</p>
+      <p>Curva de ebullición del nitrógeno líquido reconstruida a partir del enfriamiento de piezas de cobre y comparada con un modelo de transferencia de calor.</p></div></div>
+    <div class="card"><img src="https://github.com/santinoviviani/Luces-Wifi/raw/main/docs/captura.png" alt="Interfaz de Luces WiFi"><div class="in">
+      <h3><a href="https://github.com/santinoviviani/Luces-Wifi">Luces WiFi</a></h3>
+      <p class="meta">Proyecto personal · 2026</p>
+      <p>App de escritorio que controla luces inteligentes de distintas marcas por la red local, con un servidor en Flask y una interfaz web.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Sobre mí</h2>
+  <div class="cols">
+    <div><h3>Formación</h3><p>Licenciatura en Ciencias Físicas, UBA (2022 – presente)<br>Técnico Electromecánico, E.E.T. N.º 2 (2014 – 2020)</p></div>
+    <div><h3>Herramientas</h3><p>Python (pandas, NumPy, SciPy, Matplotlib, scikit-learn, XGBoost, PyTorch), Jupyter, pytest, Flask, Git, LaTeX, AutoCAD, osciloscopio y electrónica analógica.</p></div>
+    <div><h3>Idiomas</h3><p>Español nativo<br>Inglés avanzado</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Busco puestos de análisis de datos, investigación o instrumentación en Buenos Aires o remotos · <a href="mailto:santinoviviani17@gmail.com">Escribime</a></div></footer>
+</body>
+</html>
