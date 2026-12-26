@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicción del GP de Las Vegas 2026 · Santino Viviani</title>
+<meta name="description" content="Modelos para predecir la grilla, la primera vuelta, el safety car y la llegada del GP de Las Vegas 2026 de Fórmula 1, comparados con el resultado real.">
+<style>
+:root{--ink:#1d2430;--muted:#5b6575;--line:#e3e6eb;--bg:#fafaf8;--card:#fff;--acc:#1f5fbf;--good:#1e7a45;--bad:#a33b2a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+nav{padding:18px 0;font-size:.95rem}
+header{padding:20px 0 34px;border-bottom:1px solid var(--line)}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:1.08rem;margin:0 0 18px}
+.meta{color:var(--muted);font-size:.92rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:8px;font-size:.95rem;color:var(--ink)}
+.btn.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.35rem;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:1.45rem}.stat span{font-size:.85rem;color:var(--muted)}
+figure{margin:20px 0}
+figure img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px}
+.qs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.q h3{margin:0 0 6px;font-size:1rem}
+.q p{margin:0;font-size:.93rem}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.tag.ok{background:#e4f3ea;color:var(--good)}.tag.no{background:#f7e6e2;color:var(--bad)}.tag.mid{background:#eef2f8;color:#2a3a55}
+ul{padding-left:20px}li{margin:4px 0}
+footer{padding:28px 0 50px;color:var(--muted);font-size:.9rem}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.qs{grid-template-columns:1fr}h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="./">← Santino Viviani</a></nav>
+<header>
+  <h1>Predicción del Gran Premio de Las Vegas 2026 de Fórmula 1</h1>
+  <p class="sub">Días antes de la clasificación intentamos predecir cuatro cosas: la grilla de salida, quién ganaba posiciones en la primera vuelta, si iba a haber safety car y cómo terminaba la carrera. Después de la carrera comparamos todo con lo que pasó.</p>
+  <p class="meta">Trabajo final de Laboratorio de Datos · Licenciatura en Ciencias Físicas, UBA · 2026 · con Lucas Virzi y Franco Villegas</p>
+  <div class="btns">
+    <a class="btn main" href="https://github.com/santinoviviani/f1-las-vegas-2026-prediction">Código en GitHub</a>
+    <a class="btn" href="https://github.com/santinoviviani/f1-las-vegas-2026-prediction/blob/main/notebooks/f1_las_vegas_2026.ipynb">Notebook</a>
+  </div>
+</header>
+
+<section>
+  <h2>Resultado contra la carrera real</h2>
+  <div class="stats">
+    <div class="stat"><b>2,7</b><span>puestos de error por piloto en la clasificación</span></div>
+    <div class="stat"><b>Pole ✓</b><span>Antonelli, como predijimos</span></div>
+    <div class="stat"><b>4,2 vs 5,0</b><span>error en la llegada: modelo contra usar la grilla real</span></div>
+    <div class="stat"><b>15 de 22</b><span>pilotos dentro de su rango del 80 %</span></div>
+  </div>
+  <figure><img src="https://github.com/santinoviviani/f1-las-vegas-2026-prediction/raw/main/figures/prediction_vs_race_es.png" alt="Llegada predicha con su rango contra la posición real de cada piloto"><figcaption>Para cada piloto, el rango predicho para la llegada y dónde terminó de verdad.</figcaption></figure>
+  <p>Antonelli hizo el mejor tiempo en la clasificación, pero una penalización por cambio de motor lo mandó sexto, y otros cuatro pilotos también fueron penalizados. El modelo no tiene en cuenta las penalizaciones, y por eso los que quedaron fuera de su rango son sobre todo los que remontaron desde muy atrás.</p>
+</section>
+
+<section>
+  <h2>Cómo lo hicimos</h2>
+  <ul>
+    <li><b>Datos:</b> dos fuentes públicas, de 2021 a 2026. Jolpica da las grillas, la clasificación, las posiciones al final de la vuelta 1 y los resultados. OpenF1 da el clima, los neumáticos, el ritmo en prácticas y los mensajes de dirección de carrera. En total son 134 carreras y 2718 filas, una por piloto y carrera.</li>
+    <li><b>Sin mirar el futuro:</b> para predecir una carrera solo se usa lo que se sabía antes de ella. Todas las variables históricas se calculan con un corrimiento de una carrera.</li>
+    <li><b>Validación temporal:</b> en cada temporada, el primer 70 % de las carreras para entrenar y el último 30 % para evaluar.</li>
+    <li><b>Contra un baseline:</b> cada modelo tenía que ganarle a una regla simple, con un intervalo de confianza por bootstrap (2000 sorteos de carreras) que no incluyera el cero. Si no, decíamos que el modelo no aportaba nada.</li>
+  </ul>
+  <div class="qs">
+    <div class="q"><span class="tag ok">el modelo aporta</span><h3>Grilla de salida</h3><p>Ridge: 3,40 contra 3,59 puestos de error por piloto frente al promedio de las últimas 5 clasificaciones. Una mejora chica pero real.</p></div>
+    <div class="q"><span class="tag ok">el modelo aporta</span><h3>Posiciones en la vuelta 1</h3><p>Ridge: correlación de Spearman 0,34 contra 0,27 de la ganancia típica de cada casilla.</p></div>
+    <div class="q"><span class="tag no">sin señal</span><h3>Safety car</h3><p>Ningún modelo le ganó a predecir siempre el 48 % histórico. Para Las Vegas usamos ese 48 %, y hubo safety car.</p></div>
+    <div class="q"><span class="tag mid">empate</span><h3>Orden de llegada</h3><p>Ridge: 3,61 contra 3,65 puestos si llegan en el orden en que largan. No se distinguen.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Lo que encontramos en el camino</h2>
+  <p><b>Ganar posiciones no es lo mismo que largar bien.</b> Los que más posiciones ganan en la vuelta 1 son los que largan atrás, porque tienen más autos para pasar. Armamos una calidad de largada que compara cada largada solo con las que salieron desde la misma casilla.</p>
+  <figure><img src="https://github.com/santinoviviani/f1-las-vegas-2026-prediction/raw/main/figures/start_quality_es.png" alt="Calidad de largada por piloto"><figcaption>Con la corrección, los mejores largadores son los esperables, con Verstappen y Leclerc arriba.</figcaption></figure>
+  <p><b>Una hipótesis que no se sostuvo.</b> Esperábamos que los equipos con motor fuerte clasificaran mejor en los circuitos de potencia. Clasifican unos 2,7 puestos adelante, pero en todos los circuitos por igual: la diferencia dio −0,010, con un intervalo del 95 % de [−0,080; 0,062].</p>
+  <figure><img src="https://github.com/santinoviviani/f1-las-vegas-2026-prediction/raw/main/figures/hipotesis_motor.png" alt="Ventaja de los motores fuertes por temporada"><figcaption>Ventaja de los motores fuertes por temporada, en circuitos de potencia (naranja) y en el resto (azul).</figcaption></figure>
+</section>
+
+<section>
+  <h2>La predicción antes de la carrera</h2>
+  <p>Con el error que tuvo el modelo con cada piloto en las carreras de prueba simulamos la carrera 5000 veces. De ahí salen una probabilidad y un rango del 80 % para cada piloto. El modelo ponía a Antonelli en la pole y como el ganador más probable (41 %).</p>
+  <figure><img src="https://github.com/santinoviviani/f1-las-vegas-2026-prediction/raw/main/figures/grid_final_predicho.png" alt="Grilla final predicha antes de la clasificación"><figcaption>Grilla predicha antes de la clasificación.</figcaption></figure>
+  <p>Una sola carrera no alcanza para confirmar ni para descartar un modelo. El resultado coincide con lo que mostraba la prueba: el modelo sirve para decir quiénes son candidatos al podio y a los puntos, no para acertar el orden exacto.</p>
+</section>
+</div>
+<footer><div class="wrap"><a href="./">Volver al portfolio</a> · <a href="mailto:santinoviviani17@gmail.com">santinoviviani17@gmail.com</a></div></footer>
+</body>
+</html>
