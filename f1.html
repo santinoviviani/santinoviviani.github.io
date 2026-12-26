@@ -72,7 +72,7 @@ footer{padding:28px 0 50px;color:var(--muted);font-size:.9rem}
     <li><b>Contra un baseline:</b> cada modelo tenía que ganarle a una regla simple, con un intervalo de confianza por bootstrap (2000 sorteos de carreras) que no incluyera el cero. Si no, decíamos que el modelo no aportaba nada.</li>
   </ul>
   <div class="qs">
-    <div class="q"><span class="tag ok">el modelo aporta</span><h3>Grilla de salida</h3><p>Ridge: 3,40 contra 3,59 puestos de error por piloto frente al promedio de las últimas 5 clasificaciones. Una mejora chica pero real.</p></div>
+    <div class="q"><span class="tag ok">el modelo aporta</span><h3>Grilla de salida</h3><p>Ridge: 3,40 contra 3,59 puestos de error por piloto frente al promedio de las últimas 5 clasificaciones. Una mejora chica.</p></div>
     <div class="q"><span class="tag ok">el modelo aporta</span><h3>Posiciones en la vuelta 1</h3><p>Ridge: correlación de Spearman 0,34 contra 0,27 de la ganancia típica de cada casilla.</p></div>
     <div class="q"><span class="tag no">sin señal</span><h3>Safety car</h3><p>Ningún modelo le ganó a predecir siempre el 48 % histórico. Para Las Vegas usamos ese 48 %, y hubo safety car.</p></div>
     <div class="q"><span class="tag mid">empate</span><h3>Orden de llegada</h3><p>Ridge: 3,61 contra 3,65 puestos si llegan en el orden en que largan. No se distinguen.</p></div>
@@ -81,9 +81,11 @@ footer{padding:28px 0 50px;color:var(--muted);font-size:.9rem}
 
 <section>
   <h2>Lo que encontramos en el camino</h2>
-  <p><b>Ganar posiciones no es lo mismo que largar bien.</b> Los que más posiciones ganan en la vuelta 1 son los que largan atrás, porque tienen más autos para pasar. Armamos una calidad de largada que compara cada largada solo con las que salieron desde la misma casilla.</p>
+  <h3>Ganar posiciones y largar bien</h3>
+  <p>Los que más posiciones ganan en la vuelta 1 son los que largan atrás, porque tienen más autos para pasar. Armamos una calidad de largada que compara cada largada solo con las que salieron desde la misma casilla.</p>
   <figure><img src="https://github.com/santinoviviani/f1-las-vegas-2026-prediction/raw/main/figures/start_quality_es.png" alt="Calidad de largada por piloto"><figcaption>Con la corrección, los mejores largadores son los esperables, con Verstappen y Leclerc arriba.</figcaption></figure>
-  <p><b>Una hipótesis que no se sostuvo.</b> Esperábamos que los equipos con motor fuerte clasificaran mejor en los circuitos de potencia. Clasifican unos 2,7 puestos adelante, pero en todos los circuitos por igual: la diferencia dio −0,010, con un intervalo del 95 % de [−0,080; 0,062].</p>
+  <h3>Los motores fuertes en circuitos de potencia</h3>
+  <p>Esperábamos que los equipos con motor fuerte clasificaran mejor en los circuitos de potencia. Clasifican unos 2,7 puestos adelante, pero en todos los circuitos por igual: la diferencia dio −0,010, con un intervalo del 95 % de [−0,080; 0,062].</p>
   <figure><img src="https://github.com/santinoviviani/f1-las-vegas-2026-prediction/raw/main/figures/hipotesis_motor.png" alt="Ventaja de los motores fuertes por temporada"><figcaption>Ventaja de los motores fuertes por temporada, en circuitos de potencia (naranja) y en el resto (azul).</figcaption></figure>
 </section>
 
